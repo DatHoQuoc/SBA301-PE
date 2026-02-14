@@ -1,0 +1,80 @@
+### Get all blind boxes (No authentication required)
+GET http://localhost:8080/api/blindboxes/list
+
+### Login as Admin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@blindboxes.vn",
+  "password": "@2"
+}
+> {% client.global.set("token", response.body.token) %}
+### Delete blind box (Admin only) - Replace {token} with actual token from login
+DELETE http://localhost:8080/api/blindboxes/1
+Authorization: Bearer {{token}}
+
+### Create new blind box (Admin only) - Replace {token} with actual token from login
+POST http://localhost:8080/api/blindboxes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Dragon Warriors Series",
+  "categoryID": 1,
+  "rarity": "Epic",
+  "price": 79.99,
+  "stock": 50
+}
+
+### Try to delete as Member (Should return 403)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@blindboxes.vn",
+  "password": "@2"
+}
+> {% client.global.set("token", response.body.token) %}
+### Delete with Member token (Should fail with 403)
+DELETE http://localhost:8080/api/blindboxes/2
+Authorization: Bearer {{token}}
+
+### Create with invalid data (Name too short)
+POST http://localhost:8080/api/blindboxes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Short",
+  "categoryID": 1,
+  "rarity": "Epic",
+  "price": 79.99,
+  "stock": 50
+}
+
+### Create with invalid stock (> 100)
+POST http://localhost:8080/api/blindboxes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Invalid Stock Box",
+  "categoryID": 1,
+  "rarity": "Epic",
+  "price": 79.99,
+  "stock": 150
+}
+
+### Create with invalid stock (< 1)
+POST http://localhost:8080/api/blindboxes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Invalid Stock Box Zero",
+  "categoryID": 1,
+  "rarity": "Epic",
+  "price": 79.99,
+  "stock": 0
+}

@@ -1,0 +1,64 @@
+### Test API Endpoints for Task 1
+
+### 1. Login with Administrator (Role = 1)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@blindboxes.vn",
+  "password": "@2"
+}
+
+### 2. Login with Member (Role = 4)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@blindboxes.vn",
+  "password": "@2"
+}
+
+### 3. Login with Moderator (Role = 2)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "michel@blindboxes.vn",
+  "password": "@2"
+}
+
+### 4. Login with Developer (Role = 3)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "dev@blindboxes.vn",
+  "password": "@2"
+}
+
+### 5. Login with Inactive Account (Should Fail)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "vanavan@blindboxes.vn",
+  "password": "@2"
+}
+
+### 6. Login with Wrong Password (Should Fail)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@blindboxes.vn",
+  "password": "wrongpassword"
+}
+
+### 7. Login with Non-existent Email (Should Fail)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "notexist@blindboxes.vn",
+  "password": "@2"
+}
